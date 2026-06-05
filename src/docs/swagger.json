@@ -1,0 +1,53 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "OPSMIND SmartClass AI API",
+    "version": "1.0.0",
+    "description": "Backend API for OPSMIND AI-powered virtual classroom platform"
+  },
+  "servers": [{ "url": "http://localhost:5000/api", "description": "Development" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  },
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Login user",
+        "security": [],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "email": { "type": "string" }, "password": { "type": "string" }, "role": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "Login successful" }, "401": { "description": "Invalid credentials" } }
+      }
+    },
+    "/auth/signup": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Register new user",
+        "security": [],
+        "responses": { "201": { "description": "Registration successful" } }
+      }
+    },
+    "/classroom/classes": {
+      "get": { "tags": ["Classroom"], "summary": "Get all classes", "responses": { "200": { "description": "Success" } } },
+      "post": { "tags": ["Classroom"], "summary": "Create classroom", "responses": { "201": { "description": "Created" } } }
+    },
+    "/ai/chat": {
+      "post": { "tags": ["AI"], "summary": "Chat with AI assistant", "responses": { "200": { "description": "AI response" } } }
+    },
+    "/analytics/student/{studentId}": {
+      "get": { "tags": ["Analytics"], "summary": "Get student analytics", "parameters": [{ "name": "studentId", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "Analytics data" } } }
+    },
+    "/recordings": {
+      "get": { "tags": ["Recordings"], "summary": "Get all recordings", "responses": { "200": { "description": "Success" } } }
+    },
+    "/assignments": {
+      "get": { "tags": ["Assignments"], "summary": "Get all assignments", "responses": { "200": { "description": "Success" } } }
+    },
+    "/notifications": {
+      "get": { "tags": ["Notifications"], "summary": "Get notifications", "responses": { "200": { "description": "Success" } } }
+    }
+  }
+}
